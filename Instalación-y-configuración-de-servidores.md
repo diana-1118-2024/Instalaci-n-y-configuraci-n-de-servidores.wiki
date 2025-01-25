@@ -53,11 +53,6 @@ whitch dovecot
 ![image](https://github.com/user-attachments/assets/c0485327-a6c6-45a6-bdcb-0b143cd0daa1)
 
 
-```sh
-whitch s-nail
-```
-![image](https://github.com/user-attachments/assets/f2ff5bdd-ae78-41ca-a04c-f318f5aa61ca)
-
 * Cabe mencionar que editar y modificar los archivos y configuraciones, requiere ciertos permisos del sistema, por ello es recomendable ingresar con el superusuario para no tener incovenientes.
 
 ```sh
@@ -105,14 +100,14 @@ mydomain = centos.org
 ```
 ![image](https://github.com/user-attachments/assets/725d9ba9-7f60-4d2e-8014-e9992c6eb1ad)
 
-**Protocolo de internet **
+**Protocolo de internet**
 
 ```sh
 inet_protocols = ipv4
 ```
 ![Captura de pantalla 2025-01-19 205843](https://github.com/user-attachments/assets/c7f60764-4965-44c7-913c-13e6e6fe1b13)
 
-**   Dirección IP ** 
+**Dirección IP** 
  
 ```sh
 mynetworks = 192.168.100.18/24
@@ -190,7 +185,7 @@ firewall-cmd --add-service={pop3,imap}
 firewall-cmd --runtime-to-permanent
 ```
 
-Ingresamos con el usuario con el superusuario y ingresamos en etc y mediante mkdir creaciamos los usuarios con sus respectivas constraseñas
+* Ingresamos con el usuario con el superusuario y ingresamos en etc y mediante mkdir creaciamos los usuarios con sus respectivas constraseñas
 
 ```
 cd /etc

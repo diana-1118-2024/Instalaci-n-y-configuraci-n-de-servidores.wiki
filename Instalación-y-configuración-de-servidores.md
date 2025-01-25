@@ -252,10 +252,10 @@ navegador:
 
 ![Captura de pantalla 2025-01-25 071721](https://github.com/user-attachments/assets/e1915b19-279b-45c9-b9cc-4f4c4057f05b)
  
-#Conclusión
+# Conclusión
  * A través de la instalación de estos servidores, hemos tenido la oportunidad de  familiarizarnos con herramientas fundamentales que pueden ser implementadas en un futuro, especialmente en la tecnología ya que está en constante evolución. Esta Este aprendizaje se convierte en una herramienta valiosa que podemos aprovecharlo para potenciar la comunicación y generar estrategias. 
 
-#Recomendaciones 
+# Recomendaciones 
 * Disponer de un tamaño de memoria de 32 GB y de 64 GB Para instalar estos servidores y que permitan un mejor rendimiento.
 * Tener una dirección IP, es esencial para comunicarnos con otros dispositivos o plataformas.
 

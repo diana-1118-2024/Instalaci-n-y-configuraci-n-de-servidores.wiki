@@ -13,10 +13,10 @@
 # Objetivos
 ## Objetivo General
 * Documentación relacionado a la ejecución y modificación de estos servidores.
-* Presentacion de evidencia sobre el correcto funcionamiento de los servidores instalados
+
 ## Objetivos Específicos
-* Detalle sobre 
-*
+* Modificación de archivos de los servidores para el correcto funcionamiento y envío de mensajes
+* 
 # Desarrollo:
 ## Instalación de servidores 
 ### Posfix y Dovecot 
@@ -90,42 +90,153 @@ vim main.cf
 ```
 ![Captura de pantalla 2025-01-19 213225](https://github.com/user-attachments/assets/3cabe6e4-4581-47b6-b377-f997bc28b61a)
 
-* Una vez dentro vamos ha descomentamos líneas, para el especificar el decomentamos la lína 95 y le agregamos el nombre del dominio en este caso dnieves
+* Una vez dentro vamos ha descomentar y editar las líneas:95, 102, 138, 283, 593 , y al final del escrito, al hacerlo permie que la líneas se ejecuten y cumplan su función
+
+**Nombre del hostname**
+
 ```sh
 myhostname = dnieves 
-```
+ ```
 ![Captura de pantalla 2025-01-19 204946](https://github.com/user-attachments/assets/61d82fed-83dc-4d60-bafe-562e9ce25d16)
 
-* Editamos la línea   borramos el numeral y ponemos el nombre del dominio, el cual es el centos9 org
+**Nombre del dominio**
 ```sh
-myhostname = dnieves 
+mydomain = centos.org
 ```
 ![image](https://github.com/user-attachments/assets/725d9ba9-7f60-4d2e-8014-e9992c6eb1ad)
 
-* Borramos el numeral de la lína 
-
-```sh
-myorigin = $mdomain
-```
-
-![Captura de pantalla 2025-01-19 205813](https://github.com/user-attachments/assets/2e34e27e-0b20-40c3-906a-d3eac5c2d768)
-
-* Descomentamos la línea 23 y nos quedaria así 
+**Protocolo de internet **
 
 ```sh
 inet_protocols = ipv4
 ```
-![Captura de pantalla 2025-01-19 205843](https://github.com/user-attachments/assets/620033cf-daa4-472a-bca3-a8f8bd5509a4)
+![Captura de pantalla 2025-01-19 205843](https://github.com/user-attachments/assets/c7f60764-4965-44c7-913c-13e6e6fe1b13)
 
-* En la línea 12 borramos el numeral 
-```sh
-mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
-```
-![Captura de pantalla 2025-01-19 210044](https://github.com/user-attachments/assets/051cd508-c3ba-4204-b1a2-ec4b9242954c)
-
-En la sección 12 eliminams el numeral y ubicamos la dirección IP de nuestro servidor junto con su maen mi caso es  192.168.100.20 y dirección de eternet, el cual es 127 
+**   Dirección IP ** 
  
 ```sh
+mynetworks = 192.168.100.18/24
+```
+![Captura de pantalla 2025-01-19 210802](https://github.com/user-attachments/assets/8d998fd1-d757-480c-ba97-94a66cd3cc9d)
+
+**Banner**
+
+```sh
+smtpd_banner = $myhostname ESMTP
+```
+![Captura de pantalla 2025-01-19 211408](https://github.com/user-attachments/assets/97ea2fe2-3cec-409e-bf9d-9ea917e77cc6)
+
+**Edición de líneas al final y ponemos :wq para que se guarden los cambios**
+
+![Captura de pantalla 2025-01-19 213208](https://github.com/user-attachments/assets/60fb85dd-846d-40e0-b074-da599e159cb6)
+
+* Cambiar la red interna es necesario cuando utilizamos postfix y dovecot ya que garantiza que la función sea más rápida y eficiente
+```sh
+nmtui
+```
+![image](https://github.com/user-attachments/assets/3b63de76-8faa-4513-8d11-22541a186c8d)
+
+* Para verificar que la dirección se haya cambiado correctamente ingresamos en la configuración de nuestra máquina virtual en este caso CentOS STREAM 9
+
+![Captura de pantalla 2025-01-19 221255](https://github.com/user-attachments/assets/56296aa5-4e95-4f3a-829f-84441f127a4b)
+
+* Configuración del DHCPD
+
+```sh
+sudo nano /etc/dhcp/dhcpd.conf
+```
+![Captura de pantalla 2025-01-22 215951](https://github.com/user-attachments/assets/f70c41b0-dd7a-4e82-86a3-d14099a40678)
+
+* Verificación de se haya ejecutado el DHCPD
+
+```sh
+sudo dhcpd -d -cf /etc/dhcp/dhcpd.conf
+```
+![image](https://github.com/user-attachments/assets/38e6b258-6159-4b1f-8599-1333744d2871)
+
+* Verificación del estado de dhcpd
+```sh
+sudo systemctl status dhcpd
+```
+![Captura de pantalla 2025-01-22 221925](https://github.com/user-attachments/assets/23f460c6-6a84-41d1-9a24-03d5c6a742c1)
+
+* Configuración del firewall de nuestro sistema
+```sh
+firewall-cmd --add-service=smtp
+```
+![Captura de pantalla 2025-01-22 231422](https://github.com/user-attachments/assets/6384b3f2-ae6b-4142-93a0-c5749de26972)
+* Para ingresar a la configuración del sevidor dovecot ingresamos el siguiente comando:
+```sh
+cd /etc/dovecot
+```
+![Captura de pantalla 2025-01-22 231422](https://github.com/user-attachments/assets/1bead8f8-ee29-48af-aa01-26c594475484)
+
+* Una vez dentro de dovecod ingresamos al siguiente comando para modificar sus archivos.
+```sh
+cd conf.d
+```
+![Captura de pantalla 2025-01-22 231443](https://github.com/user-attachments/assets/73bbabe7-9f08-4714-be51-8a70e66eea55)
+
+```sh
+vim 10-auth.conf
+```
+![Captura de pantalla 2025-01-22 234404](https://github.com/user-attachments/assets/50dd2dfb-3066-415a-add0-2d69bcc54213)
+
+* Configuración del firewalld
+```sh
+firewall-cmd --add-service={pop3,imap}
+```
+```
+firewall-cmd --runtime-to-permanent
+```
+
+Ingresamos con el usuario con el superusuario y ingresamos en etc y mediante mkdir creaciamos los usuarios con sus respectivas constraseñas
 
 ```
+cd /etc
+```
+```
+mkdir nombre de usuario
+```
+```
+passwd nombre de usuario
+```
+
+* Mostrar usuarios creados
+![image](https://github.com/user-attachments/assets/4382b7eb-e58a-498c-90c7-e48ced8a7a85)
+
+
+## Instalación plex
+
+* Agregar el repositorio de Plex
+```
+sudo tee /etc/yum.repos.d/plex.repo <<EOF
+[plex]
+name=Plex Repository
+baseurl=https://downloads.plex.tv/repo/rpm/\$basearch/
+enabled=1
+gpgkey=https://downloads.plex.tv/plex-keys/PlexSign.key
+gpgcheck=1
+EOF
+```
+* Instalar Plex Media Server
+sudo yum install plexmediaserver -y
+
+* Habilitar e iniciar el servicio de Plex
+sudo systemctl enable plexmediaserver
+* Iniciar el servicio
+sudo systemctl start plexmediaserver
+* Verificar el estado del servicio
+sudo systemctl status plexmediaserver
+Configurar el firewall 
+**Si tienes un firewall habilitado, necesitas abrir el puerto que utiliza Plex ****(por defecto, el puerto 32400).**
+**Abrir el puerto de Plex**
+sudo firewall-cmd --zone=public --add-port=32400/tcp –permanent
+* Recargar el firewall:
+sudo firewall-cmd --reload
+* Acceder a la interfaz web de Plex
+* Finalmente, puedes acceder a la interfaz web de Plex desde tu 
+navegador: http://<192.168.100.254:32400/web
+
+![Captura de pantalla 2025-01-25 071721](https://github.com/user-attachments/assets/e1915b19-279b-45c9-b9cc-4f4c4057f05b)
 

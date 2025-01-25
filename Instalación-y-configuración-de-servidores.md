@@ -6,9 +6,9 @@
 * Danny Sigcho
 
 # Resumen
-*  Este escrito ofrece una guía datalla sobre la instalación y configuración de servidores en nuestro maquinas virtuales de CentOS y Ubuntu,en el cual se encuentran los servidores de corrreos electrónicos (Posfix y Dovecot), Isabela, Plex, incluyendo otras diversas herramientas necesarias. A contunuacion, se presentan los pasos para la instalación cada uno de estos componentes.
+*  Este escrito ofrece una guía datalla sobre la instalación y configuración de servidores en nuestro maquinas virtuales de CentOS y Ubuntu,en el cual se encuentran los servidores de correos electrónicos (Posfix y Dovecot), Issabela, Plex, incluyendo otras diversas herramientas necesarias. A continuación, se presentan los pasos para la instalación cada uno de estos componentes.
 # Introducción
-* En la actualidad con la innovación de la tecnología podemos encontrar servidores más accesibles y eficientes, los cuales facilitan la comunicación y el acceso a la información digital Entre ellas se encuentran servidores de correo electrónico (Posfix y Dovecot), Isabela, Plex, cada uno desempeña un papel  importante en la era moderna, garantizando el almacenamiento y la gestión de datos, favoreciendo a las empresas como tambien a  los usuarios.
+* En la actualidad con la innovación de la tecnología podemos encontrar servidores más accesibles y eficientes, los cuales facilitan la comunicación y el acceso a la información digital Entre ellas se encuentran servidores de correo electrónico (Posfix y Dovecot), Isabela, Plex, cada uno desempeña un papel  importante en la era moderna, garantizando el almacenamiento y la gestión de datos, favoreciendo a las empresas como también a  los usuarios.
 
 # Objetivos
 ## Objetivo General
@@ -16,11 +16,11 @@
 * Configurar el puerto de cada uno de esto servidores para la correcta conexión.
 ## Objetivos Específicos
 * Modificación de archivos de los servidores para el correcto funcionamiento y envío de mensajes
-* 
+* Pruebas de accesibilidad para verificar el envió de mensajes.
 # Desarrollo:
 ## Instalación de servidores 
 ### Posfix y Dovecot 
-* Son herramienta fundamentales en todos los ámbitos, ya que permite el intercambio de mensajes y archivos entre usuarios de una manera rápida y efectiva. Postfix es un MTA (Agente de transferencia de correo), responsable de aceptar los correos electrónicos entrante entre servidores o individuos utilizando SMTP. Por otro lado, Dovecot es un MDA (Agente de entrega de correo), sste se encarga de gestionar el correo saliente y enviarlo al servidor de destino.
+* Son herramienta fundamentales en todos los ámbitos, ya que permite el intercambio de mensajes y archivos entre usuarios de una manera rápida y efectiva. Postfix es un MTA (Agente de transferencia de correo), responsable de aceptar los correos electrónicos entrante entre servidores o individuos utilizando SMTP. Por otro lado, Dovecot es un MDA (Agente de entrega de correo), este se encarga de gestionar el correo saliente y enviarlo al servidor de destino.
 
 * Instalación de paquetes necesarios 
 
@@ -53,7 +53,7 @@ whitch dovecot
 ![image](https://github.com/user-attachments/assets/c0485327-a6c6-45a6-bdcb-0b143cd0daa1)
 
 
-* Cabe mencionar que editar y modificar los archivos y configuraciones, requiere ciertos permisos del sistema, por ello es recomendable ingresar con el superusuario para no tener incovenientes.
+* Cabe mencionar que editar y modificar los archivos y configuraciones, requiere ciertos permisos del sistema, por ello es recomendable ingresar con el superusuario para no tener inconvenientes.
 
 ```sh
 su -
@@ -95,6 +95,7 @@ myhostname = dnieves
 ![Captura de pantalla 2025-01-19 204946](https://github.com/user-attachments/assets/61d82fed-83dc-4d60-bafe-562e9ce25d16)
 
 **Nombre del dominio**
+
 ```sh
 mydomain = centos.org
 ```
@@ -185,7 +186,7 @@ firewall-cmd --add-service={pop3,imap}
 firewall-cmd --runtime-to-permanent
 ```
 
-* Ingresamos con el usuario con el superusuario y ingresamos en etc y mediante mkdir creaciamos los usuarios con sus respectivas constraseñas
+* Ingresamos con el usuario con el superusuario y ingresamos en etc y mediante mkdir creamos los usuarios con sus respectivas contraseñas
 
 ```
 cd /etc
@@ -198,12 +199,14 @@ passwd nombre de usuario
 ```
 
 * Mostrar usuarios creados
+
 ![image](https://github.com/user-attachments/assets/4382b7eb-e58a-498c-90c7-e48ced8a7a85)
 
 
 ## Instalación plex
 
 * Agregar el repositorio de Plex
+
 ```
 sudo tee /etc/yum.repos.d/plex.repo <<EOF
 [plex]
@@ -250,10 +253,10 @@ navegador:
 ![Captura de pantalla 2025-01-25 071721](https://github.com/user-attachments/assets/e1915b19-279b-45c9-b9cc-4f4c4057f05b)
  
 #Conclusión
- * A traves de la instalación de estos serviores, hemos tenido la oportunidad de  familiarizarnos con herramientas fundamdentales que pueden ser implementadas en un futuro, especialmente en la tecnología ya que está en constante evolución. Esta Este aprendizaje se convierte en una herramienta valiosa que podemos aprovecharlo para potenciar la comunicación y generar estrategias. 
+ * A través de la instalación de estos servidores, hemos tenido la oportunidad de  familiarizarnos con herramientas fundamentales que pueden ser implementadas en un futuro, especialmente en la tecnología ya que está en constante evolución. Esta Este aprendizaje se convierte en una herramienta valiosa que podemos aprovecharlo para potenciar la comunicación y generar estrategias. 
 
 #Recomendaciones 
 * Disponer de un tamaño de memoria de 32 GB y de 64 GB Para instalar estos servidores y que permitan un mejor rendimiento.
-* Tener una dirección IP, es esencial para comunicarnos con otros dispositivos o plataformas
+* Tener una dirección IP, es esencial para comunicarnos con otros dispositivos o plataformas.
 
 

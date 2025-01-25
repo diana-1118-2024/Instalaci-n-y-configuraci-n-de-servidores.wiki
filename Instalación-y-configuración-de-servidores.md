@@ -6,14 +6,14 @@
 * Danny Sigcho
 
 # Resumen
-*  Este escrito ofrece una guía datalla sobre la instalación y configuración de servidores en nuestro maquinas virtuales de CentOS y Ubuntu,en el cual se encuentran los servidores de corrreos electrónicos (Posfix y Dovecot), Isabela, Plex, VoIp, incluyendo otras diversas herramientas necesarias. A contunuacion, se presentan los pasos para la instalación cada uno de estos componentes.
+*  Este escrito ofrece una guía datalla sobre la instalación y configuración de servidores en nuestro maquinas virtuales de CentOS y Ubuntu,en el cual se encuentran los servidores de corrreos electrónicos (Posfix y Dovecot), Isabela, Plex, incluyendo otras diversas herramientas necesarias. A contunuacion, se presentan los pasos para la instalación cada uno de estos componentes.
 # Introducción
-* En la actualidad con la innovación de la tecnología podemos encontrar servidores más accesibles y eficientes, los cuales facilitan la comunicación y el acceso a la información digital Entre ellas se encuentran servidores de correo electrónico (Posfix y Dovecot), VoIp, Isabela, Plex, cada uno desempeña un papel  importante en la era moderna, garantizando el almacenamiento y la gestión de datos, favoreciendo a las empresas como tambien a  los usuarios.
+* En la actualidad con la innovación de la tecnología podemos encontrar servidores más accesibles y eficientes, los cuales facilitan la comunicación y el acceso a la información digital Entre ellas se encuentran servidores de correo electrónico (Posfix y Dovecot), Isabela, Plex, cada uno desempeña un papel  importante en la era moderna, garantizando el almacenamiento y la gestión de datos, favoreciendo a las empresas como tambien a  los usuarios.
 
 # Objetivos
 ## Objetivo General
 * Documentación relacionado a la ejecución y modificación de estos servidores.
-
+* Configurar el puerto de cada uno de esto servidores para la correcta conexión.
 ## Objetivos Específicos
 * Modificación de archivos de los servidores para el correcto funcionamiento y envío de mensajes
 * 
@@ -215,23 +215,45 @@ gpgcheck=1
 EOF
 ```
 * Instalar Plex Media Server
+```
 sudo yum install plexmediaserver -y
-
+```
 * Habilitar e iniciar el servicio de Plex
+```
 sudo systemctl enable plexmediaserver
+```
 * Iniciar el servicio
+```
 sudo systemctl start plexmediaserver
+```
 * Verificar el estado del servicio
+```
 sudo systemctl status plexmediaserver
+```
 Configurar el firewall 
 **Si tienes un firewall habilitado, necesitas abrir el puerto que utiliza Plex ****(por defecto, el puerto 32400).**
 **Abrir el puerto de Plex**
+```
 sudo firewall-cmd --zone=public --add-port=32400/tcp –permanent
+```
 * Recargar el firewall:
+```
 sudo firewall-cmd --reload
+```
 * Acceder a la interfaz web de Plex
 * Finalmente, puedes acceder a la interfaz web de Plex desde tu 
-navegador: http://<192.168.100.254:32400/web
+navegador:
+```
+ http://<192.168.100.254:32400/web
+```
 
 ![Captura de pantalla 2025-01-25 071721](https://github.com/user-attachments/assets/e1915b19-279b-45c9-b9cc-4f4c4057f05b)
+ 
+#Conclusión
+ * A traves de la instalación de estos serviores, hemos tenido la oportunidad de  familiarizarnos con herramientas fundamdentales que pueden ser implementadas en un futuro, especialmente en la tecnología ya que está en constante evolución. Esta Este aprendizaje se convierte en una herramienta valiosa que podemos aprovecharlo para potenciar la comunicación y generar estrategias. 
+
+#Recomendaciones 
+* Disponer de un tamaño de memoria de 32 GB y de 64 GB Para instalar estos servidores y que permitan un mejor rendimiento.
+* Tener una dirección IP, es esencial para comunicarnos con otros dispositivos o plataformas
+
 

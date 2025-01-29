@@ -1,3 +1,9 @@
+
+**UNIDAD ACADÉMICA DE FORMACIÓN TÉCNICA Y TECNOLÓGICA SALVADOR ALLENDE**
+
+
+
+
 ### Elaborado por:
 * Fernado Chitacapa
 * Margarita Fajardo
@@ -69,13 +75,13 @@ cp main.cf main.cf.orig
 
 ## Configuración mediante Vim 
 
-Para configurar y editar el archivo principal de postfix usamos el comando vim, mediante este comando:
+Para configurar y editar el archivo principal de postfix usamos el comando vim:
 
 ```sh
-nano main.cf
+vim main.cf
 ```
 
-Una vez dentro vamos ha descomentar, editar las líneas de códifo necesarias.Al final del proceso esto permitira que las líneas se ejecuten y cumplan su función.
+Una vez dentro vamos ha descomentar, editar las líneas de código necesarias. Al final del proceso esto permitirá que las líneas se ejecuten y cumplan su función.
 
 * Línea 95, agregamos el nombre del hostname de nuestro servidor.
 
@@ -92,13 +98,13 @@ mydomain = centos.org
 ```sh
 myorigin = $mydomain
 ```
-Línea 132 descomentamos el #
+Línea 132, descomentamos el #
 
 ```sh
 inet_interfaces = all
 ```
 
-Línea 135 comentamos con un #
+Línea 135, comentamos con un #
 ```sh
 #inet_interfaces = localhost
 ```
@@ -108,18 +114,18 @@ Línea 135 comentamos con un #
 inet_protocols = ipv4
 ```
 
-* Línea 135 comentamos con un #
+* Línea 135, comentamos con un #
 ```sh
 #inet_interfaces = all
 ```
 * Línea 183, ponemos el #
 
 ```sh
-mydestination
+#mydestination
 ```
 * Línea 183 borramos el #
 ```sh
-mydestination = $myhostname, localhost.$mydomain, localhost
+#mydestination = $myhostname, localhost.$mydomain, localhost
 ```
 
 Línea 283, dirección de red
@@ -137,7 +143,8 @@ Línea 593 añadimos la siguiente línea.
 ```sh
 smtpd_banner = $myhostname ESMTP
 ```
-* Edición de líneas al final,y ponemos :wq para que se guarden los cambios
+* Edición de líneas al final,y ponemos :wq para que se guarden los cambios.
+
 ```
 smtp_tls_security_level = may
 meta_directory = /etc/postfix
@@ -164,9 +171,9 @@ nmtui
 
 ![Captura de pantalla 2025-01-19 221255](https://github.com/user-attachments/assets/56296aa5-4e95-4f3a-829f-84441f127a4b)
 
-Configuración del archivo dhcp
+Configuración del archivo DHCP
 
-Esta seccion es importante , ya que configura archivos que tienen fallos en el sistema asegurando de que los dispositivos conectados a la red y tengan un mejor rendimiento.
+Esta sección es importante , ya que configura archivos que tienen fallos en el sistema asegurando de que los dispositivos conectados a la red tengan un mejor rendimiento.
 
 ```
 sudo dhcpd -d -cf /etc/dhcp/dhcpd.conf
@@ -176,7 +183,7 @@ sudo dhcpd -d -cf /etc/dhcp/dhcpd.conf
 ![Captura de pantalla 2025-01-22 221016](https://github.com/user-attachments/assets/49510239-9e57-4290-9c59-152a836a75a7)
 
 
-Verificación del estatus de dependencias 
+## Verificación del estatus de dependencias 
 
 ```sh
 systemctl status dhcpd
@@ -193,13 +200,13 @@ systemctl status httpd
 systemctl status vsftpd
 ```
 
-Habilitar y arrancar Postfix
+## Habilitar y arrancar Postfix
 
 ```
 systemctl enable --now postfix
 ```
 
-Configuración del firewall:
+## Configuración del firewall:
 ```
 firewall-cmd --add-service=smtp
 ```
@@ -210,18 +217,18 @@ firewall-cmd --runtime-to-permanent
 firewall-cmd --list-all
 ```
 
-Reiniciar Postfix
+## Reiniciar Postfix
 ```
 systemctl restart postfix
 ```
 
-Ingresamos a la carpeta carpeta de configuración de Dovecot
+Ingresamos a la carpeta de configuración de Dovecot a través de /etc
 
 ```
 cd /etc/dovecot
 ```
 
-Editatamos el archivo dovecot con el comando vim
+Editamos el archivo dovecot con el comando vim
 
 ```
 vim dovecot.conf
@@ -233,7 +240,7 @@ listen = *
 ```
 Presionamos :wq para guardar y salir
 
-Desopues nos ubiacmos en el archivo de configuración princial de dovecot y editamos el archivo con vim 
+Después nos ubicamos en el archivo de configuración principal de dovecot y editamos el archivo con vim 
 
 ```
 cd conf.d
@@ -262,29 +269,27 @@ línea 30 descomentamos el # y añadimos maildir:~/Maildir
 mail_location = maildir:~/Maildir
 ```
 
-Porosegimos con el suguiente comando 
+Prosegimos con el siguiente comando 
 ```
 vim 10-master.conf
 ```
-Descomentamos las linea 107 - 109  y agregar debajo del mode = 0666 lo siguiente:
-```
-user = postfix
-```
+Descomentamos las líneas 107 - 109 y debajo del mode = 0666 agregamos lo siguiente:
 
 ```
+user = postfix
 group = postfix
 ```
 
-POrteriromente entramos en el siguiente comando:
+Posteriormente entramos en el siguiente comando:
 ```
 vim 10-ssl.conf
 ```
-en la linea 8 agreganmos yes   
+En la línea 8 agregamos = yes   
 
 ```
 ssl = yes
 ```
-Activamos los servicios de POP y IMAP
+## Activamos los servicios de POP y IMAP
 
 ```
 firewall-cmd --add-service={pop3,imap}
@@ -301,7 +306,7 @@ firewall-cmd --list-all
 ```
 shutdown now
 ```
-# Verificar el estado de Postfix
+## Verificar el estado de Postfix
 
 ```
 systemctl status postfix
@@ -314,7 +319,7 @@ Cambiamos la ubicación de nuestra carpeta ingresando a /etc
 ```
 cd /etc
 ```
-Creamos un archivo llamado profile.c, creamos dentro de /etc.
+Creamos un archivo llamado profile.c, dentro de /etc.
 
 ```
 mkdir profile.c
@@ -325,8 +330,6 @@ Una vez creado el archivo, vamos a configurar la ubicación de almacenamiento de
 echo 'export MAIL=$HOME/Maildir' >> /etc/profile.c/mail.sh
 ```
 
-
-
 ## Creación de usuarios para el envío de correo electrónicos
 
 En esta sección vamos a crear los usuarios con sus respectivas contraseñas y enviar correos electrónicos y  datos, para eso utilizamos el siguiente comando:
@@ -336,8 +339,7 @@ mkdir nombre de usuario
 ```
 passwd nombre de usuario
 ```
-
-* Mostrar usuarios creados
+Mostrar usuarios creados
 
 ![image](https://github.com/user-attachments/assets/4382b7eb-e58a-498c-90c7-e48ced8a7a85)
 
@@ -355,7 +357,7 @@ mail Fernando@centos9.org
 ```
 ![image](https://github.com/user-attachments/assets/ae8c1ed0-6735-4f1a-a2b3-d5443123a4df)
 
-Metiente al siguiente comando podremos ver el mensaje que se ha enviado de un usuario a otro usuario.
+Mediante al siguiente comando podremos ver el mensaje que se ha enviado de un usuario a otro usuario.
 
 ```
 cat dead.letter
@@ -364,9 +366,10 @@ cat dead.letter
 
 
 
-## Instalación plex
+## Instalación PLEX
+Plex es una aplicación con la que puedes convertir tu ordenador en un centro multimedia utilizando el contenido digital que tengas en él.
 
-* Añadimos el repositorio de Plex a nuestro sistema.
+Añadimos el repositorio de PleX a nuestro sistema.
 
 ```
 sudo tee /etc/yum.repos.d/plex.repo <<EOF
@@ -378,19 +381,19 @@ gpgkey=https://downloads.plex.tv/plex-keys/PlexSign.key
 gpgcheck=1
 EOF
 ```
-* Instalar Plex Media Server usando yum:
+Instalamos Plex Media Server usando yum:
 ```
 sudo yum install plexmediaserver -y
 ```
-* Habilitar e iniciar el servicio de Plex
+Habilitar e iniciar el servicio de Plex
 ```
 sudo systemctl enable plexmediaserver
 ```
-* Iniciar el servicio
+Iniciar el servicio
 ```
 sudo systemctl start plexmediaserver
 ```
-* Verificar el estado del servicio
+Verificar el estado del servicio
 ```
 sudo systemctl status plexmediaserver
 ```
@@ -399,14 +402,17 @@ Configurar el firewall
 **Abrir el puerto de Plex**
 ```
 sudo firewall-cmd --zone=public --add-port=32400/tcp –permanent
-```
-* Recargar el firewall:
+``
+
+Recargar el firewall:
+
 ```
 sudo firewall-cmd --reload
 ```
-* Acceder a la interfaz web de Plex
 
-* Abrimos nuestro navegador y ingresamos la siguiente dirección para ingresar a Plex
+Acceder a la interfaz web de Plex
+
+Abrimos nuestro navegador y ingresamos la siguiente dirección para ingresar a Plex
 
 ```
  http://<192.168.100.254:32400/web
@@ -414,7 +420,7 @@ sudo firewall-cmd --reload
 
 ![Captura de pantalla 2025-01-25 071721](https://github.com/user-attachments/assets/e1915b19-279b-45c9-b9cc-4f4c4057f05b)
  
-#Instalación del servidor Issabel en VirtualBox
+# Instalación del servidor Issabel en VirtualBox
 
 Abrimos nuestro navegador web y nos dirigimos a la página oficial para descargarlo mediante el siguiente enlace: https://www.issabel.org/
 
@@ -458,7 +464,7 @@ En esta sección nos aparecerá una ventana en el cual tendremos que crear una n
 Una vez configuradas y ubicadas todas las opciones necesarias, la instalación se iniciará automáticamente. El sistema se configurará según la información proporcionada, creará una copia de seguridad de todos los archivos necesarios y, al finalizar el proceso, se reiniciará para aplicar los cambios.
 
 
-Después de reiniciarse, aparecerá una ventana donde debes ingresar el usuario `root` y la contraseña. Esto te proporcionará información detallada del sistema, incluida la dirección IP.
+Después de reiniciarse, aparecerá una ventana donde debes ingresar el usuario root y la contraseña. Esto te proporcionará información detallada del sistema, incluida la dirección IP.
 
 ![image](https://github.com/user-attachments/assets/8cfacec3-d5be-4539-ae50-884497c12be1)
 
@@ -472,14 +478,254 @@ Accedemos en la configuración de PBX en el apartado de aplicaciones en extensio
 
 ## Añadir extensión
 
-Agregamos el número de extensión de usuario que vamos a crear para facilitar la comunicación, lo cual es fundamnetla para identificar de manera única a cada usuario. Esto nos permite gestionar y contactar a cada persona de forma rápida y eficiente dentro del servidor.Por ejemplo, en este casohemmos añadimo al usuario Margarita con su extension que es 7071 y asi hacemos sucesivamente con los otros usurauios. 
+Agregamos el número de extensión de usuario que vamos a crear para facilitar la comunicación, lo cual es fundamental para identificar de manera única a cada usuario. Esto nos permite gestionar y contactar a cada persona de forma rápida y eficiente dentro del servidor. Por ejemplo, en este caso hemos añadimos al usuario Margarita con su extensión que es 7071 y así hacemos sucesivamente con los otros usurauios. 
+
 ![Captura de pantalla 2025-01-28 115506](https://github.com/user-attachments/assets/a8727a47-26da-4342-8c33-c949d36a8010)
 
 ## Visualización de los usuarios creados.
 
 ![Captura de pantalla 2025-01-28 121454](https://github.com/user-attachments/assets/a53a9fda-5b3e-4293-bcfb-d6915d38a5ba)
 
+# Instalacion de DNS
+
+Descargamos el paquete de bind, aunque también añadiremos el paquete bind-utils, para tener más utilidades mas intere4santes.
+
+```
+sudo yum install -y bind bind-utils
+```
+```
+Arrancamos el sistema
+```
+```
+sudo systemctl enable named
+```
+Configurar el firewall
+El firewalld sabe estar activo, sin embargo es recomendable agregar una regla que permita el ingreso al servidor.
+
+```
+sudo firewall-cmd --permanent --zone=public --add-service=dns
+```
+```
+sudo firewall-cmd --reload
+```
+## Configuración del servidor DNS Bind
+Abrimos el archivo principal mediante  /etc/named.conf
+
+```
+sudo nano /etc/named.conf
+```
+En primer lugar permitiremos que el servicio escuche peticiones de red desde todas las interfaces disponibles, ya que por defecto sólo permite conexiones desde el adaptador loopback, es decir, desde la propia máquina local. Para ello buscaremos las directivas listen-on y listen-on-v6  ( )
+```
+#       listen-on port 53 { 127.0.0.1; };
+#       listen-on-v6 port 53 { ::1; };
+```
+
+Cambiamos los valores de esta sección y ubicamos any para que todas las columnas de los clientes sean trasmitidas.
+
+```
+allow-query     { any; };
+```
+
+Después guardamos los cambios 
+
+Para verificar que no haya errores en el sistemas ejecutamos el siguiente comando, el cual si se visualiza ninguna salida quiere decir que esta correcta la configuración.
+
+```
+sudo named-checkconf
+```
+
+Verificación del status
+```
+systemctl status named
+```
+
+Configuración del del protocolo de internet
+
+Ubicamos la versión ipv4, ya que con ese puerto vamos ah trabajar en su mayoría 
+
+
+## Instalación de FTP
+Ubicamos la dirección ipv4, ya que trabajaremos principalmente con esta para nuestras configuraciones
+
+```
+sudo nano /etc/sysconfig/named
+OPTIONS="-4"
+```
+
+Reiniciamos el DFS
+
+```
+sudo systemctl restart named
+```
+
+```
+Configuración de los clientes de la red
+```
+Configuramos la red de manera estática o manual para los servidores actuales por la dirección ip del servidor DNS, permitiendo que CentOS 9 actúa también como cliente de su propio servicio.
+
+```
+sudo nano /etc/NetworkManager/conf.d/10-dns.conf
+```
+Y añadimos lo siguiente y guarda os los cambios.
+
+```
+[main]
+dns=none
+```
+
+Mediante el siguiente podemos  incluir una nueva dirección ip para el servidor de CentOS, para un mejor rendimiento, un ejemplo podría ser utilizar  la red local que es 127.0.0.1 , como también dejar la misma, ya que eal cambiarle puede traer ciertos inconvenientes.
+
+![Captura de pantalla 2025-01-29 011207](https://github.com/user-attachments/assets/a7004217-a117-4491-86bf-274c25294b6e)
+
+Con el comando nslookup podemos visualizar la resolución de nombres de cualquier dispositivo de red.
+
+![Captura de pantalla 2025-01-29 011300](https://github.com/user-attachments/assets/f0efd53c-c661-460a-9402-2a5556eb02bc)
+
+
+CentOS 9 como servidor de nombres del dominio de la red local
+CReamos un archivo de base de datos en formato texto), named.dominio.lan, en la ruta /var/named para asociarla aun dominio 
+
+```
+sudo nano /var/named/named.dominio.lan
+```
+Ponemos también su estructura y los datos que corresponden
+![image](https://github.com/user-attachments/assets/fe29687d-cdcb-4005-99a4-12ce1badd0d1)
+
+```
+$TTL    1D
+@       IN      SOA     ns.dominio.lan. root.dominio.lan. (
+                            1       ; serial
+                            604800  ; refresh
+                            86400   ; retry
+                            2419200 ; expiration
+                            604800  ; TTL negative cache
+    );
+; Servidores de nombres
+                        IN      NS      ns.dominio.lan.
+; Registros
+ns.dominio.lan.       IN      A       192.168.100.18
+router.dominio.lan.   IN      A       192.168.1.1
+nas.dominio.lan.      IN      A       192.168.1.2
+centos9.dominio.lan.  IN      A       192.168.100.18
+```
+
+Con el comando named-checkzone comprobamos la sintaxis del archivo, en el cual indicamos el dominio y el nombre del archivo.
+```
+sudo named-checkzone dominio.lan /var/named/named.dominio.lan
+zone dominio.lan/IN: loaded serial 1
+OK
+```
+
+Ahora ya podemos incluir este archivo de zona en el archivo named.conf, así que lo editamos:
+
+```
+sudo nano /etc/named.conf
+
+Ingresamos al final del archivo y ubicamos el dominio
+
+zone "dominio.lan" IN {
+        type master;
+        file "named.dominio.lan";
+};
+
+```
+
+![image](https://github.com/user-attachments/assets/0cda1272-2058-4910-88f4-58f4ca5a5b39)
+
+Guardamos los cambios y infresamos en named-checkconf:
+```
+sudo named-checkconf
+```
+Reiniciamos 
+```
+sudo systemctl reload named
+```
+ Hacemos ping al dominio 
+```
+ping geniussolutions.net
+```
+![Captura de pantalla 2025-01-29 014825](https://github.com/user-attachments/assets/9da296f6-0363-4664-98b3-40638c156938)
+
+Resolución inversa de nombres en CentOS 9
+```
+nslookup 192.168.100.18
+** server can't find 18.100.168.192.in-addr.arpa: NXDOMAIN
+Guardados los cambios comprobamos la sintaxis del nuevo archivo:
+
+~$ sudo named-checkzone .18100.168.192 /var/named/named.18..100.168.192
+zone 1.168.192/IN: loaded serial 1
+OK
+
+![Captura de pantalla 2025-01-29 020622](https://github.com/user-attachments/assets/c8c6d567-567e-4db5-8311-dab50df5af1b)
+
+Ya podemos añadir esta zona de resolución inversa editando de nuevo el archivo named.conf:
+
+~$ sudo nano /etc/named.conf
+A continuación de la definición de zona directa que incluimos anteriormente, añadiremos la siguiente:
+
+
+zone "1.168.192.in-addr.arpa" {
+        type master;
+        file "named.1.168.192";
+};
+
+![Captura de pantalla 2025-01-29 021459](https://github.com/user-attachments/assets/b43edc61-b0d5-4379-bfc9-356346518e6b)
+
+Guardamos los cambios y comprobamos la configuración:
+
+~$ sudo named-checkconf
+Recargamos la configuración del servicio named:
+
+~$ sudo systemctl reload named
+
 Instalación de FTP
+Descargamos el paquete de ftp con el siguiente comando:
+
+```
+sudo dnf install vsftp
+```
+Arrancamos el sistema para que se inicie
+```
+sudo systemctl enable vsftpd
+```
+Inicamos el sevicio 
+```
+sudo systemctl start vsftpd
+```
+configuramos y editamos el archivo segun nustras nesecidades
+```
+sudo nano /etc/vsftpd/vsftpd.conf
+```
+Una vez finalizado reicnicamos el sitema
+```
+sudo systemctl restart vsftpd
+```
+El comando añade de forma permanente el servicio FTP a la zona pública de firewalld, facilitando el acceso al servidor FTP.
+```
+sudo firewall-cmd --zone=public --add-service=ftp --permanent
+```
+```
+```
+```
+sudo firewall-cmd --reload
+```
+Inatalsmos el repositario de EPEL
+```
+sudo yum install epel-release
+```
+Inatsalmos un cliente FTP a trves de FiliZilla para conectarnos a FTP
+```
+sudo yum install filezilla
+``` 
+![Captura de pantalla 2025-01-18 183718](https://github.com/user-attachments/assets/79718932-5e94-488e-afb0-3125bd85167a)
+
+Inciamos la aplicación FileZilla
+```
+filelzilla
+```
+![Captura de pantalla 2025-01-18 183749](https://github.com/user-attachments/assets/12b306f5-7540-408d-a813-79f8763b50a2)
+
+
 
 
 

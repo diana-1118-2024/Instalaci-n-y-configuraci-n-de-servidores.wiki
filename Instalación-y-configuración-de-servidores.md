@@ -1,37 +1,40 @@
 
 **UNIDAD ACADÉMICA DE FORMACIÓN TÉCNICA Y TECNOLÓGICA SALVADOR ALLENDE**
 
-
+# Instalación de servidores en GENIUSSOLUTIONS
 
 
 ### Elaborado por:
-* Fernado Chitacapa
+* Fernando Chitacapa
 * Margarita Fajardo
 * Diana Nieves
 * Jorge Toapanta
 * Danny Sigcho
 
 # Resumen
-Este escrito ofrece una guía datalla sobre la instalación y configuración de servidores en nuestro maquinas virtuales de CentOS y Ubuntu,en el cual se encuentran los servidores de correos electrónicos (Posfix y Dovecot), Issabela, Plex, incluyendo otras diversas herramientas necesarias. A continuación, se presentan los pasos para la instalación cada uno de estos componentes.
+Esta documentación ofrece una guía detallada sobre la instalación y configuración de servidores en nuestro máquinas virtuales de CentOS y Ubuntu.
+Para mejorar la conectividad entre la empresa GeniusSolutions y sus clientes, hemos implementado servidores fundamentales que garantizan un mejor rendimiento en áreas como la comunicación por telefonía, la administración de contenidos multimedia, la gestión de nombres de dominio, y además servidores de correo para la trasferencia de datos y entrega de paquetes.
+Todo esto es posible gracias a los benéficos que nos brinda la tecnología hoy en día.
 
 # Introducción
 
-En la actualidad con la innovación de la tecnología podemos encontrar servidores más accesibles y eficientes, los cuales facilitan la comunicación y el acceso a la información digital Entre ellas se encuentran servidores de correo electrónico (Posfix y Dovecot), Isabela, Plex, cada uno desempeña un papel  importante en la era moderna, garantizando el almacenamiento y la gestión de datos, favoreciendo a las empresas como también a  los usuarios.
+En la actualidad, con la innovación de la tecnología, podemos encontrar servidores más accesibles y eficientes, los cuales facilitan la comunicación y el acceso a la información digital entre ellas se encuentran servidores de correo electrónico (Posfix y Dovecot), Isabela, Plex, DNS y FTP, cada uno desempeña un papel  importante en la era moderna, garantizando el almacenamiento y la gestión de datos, favoreciendo a las empresas como también a  los usuarios.
 
 # Objetivos
 ## Objetivo General
-* Documentación relacionado a la ejecución y modificación de estos servidores.
+* Implementar configuraciones de servidores de manera segura y optimizar el rendimiento del mismo.
 * Configurar el puerto de cada uno de esto servidores para la correcta conexión.
 ## Objetivos Específicos
-* Modificación de archivos de los servidores para el correcto funcionamiento y envío de mensajes
-* Pruebas de accesibilidad para verificar el envió de mensajes.
+* Modificación de archivos de los servidores para el correcto funcionamiento y envío de mensajes.
+ Crear copias de seguridad para que no se pierdan los datos.
+* Pruebas de accesibilidad para verificar el envío de mensajes.
 # Desarrollo:
 ## Instalación de servidores 
-### Posfix y Dovecot
+### Postfix y Dovecot
  
-Son herramienta fundamentales en todos los ámbitos, ya que permite el intercambio de mensajes y archivos entre usuarios de una manera rápida y efectiva. Postfix es un MTA (Agente de transferencia de correo), responsable de aceptar los correos electrónicos entrante entre servidores o individuos utilizando SMTP. Por otro lado, Dovecot es un MDA (Agente de entrega de correo), este se encarga de gestionar el correo saliente y enviarlo al servidor de destino.
+Son herramientas fundamentales en todos los ámbitos, ya que permiten el intercambio de mensajes y archivos entre usuarios de una manera rápida y efectiva. Postfix es un MTA (Agente de transferencia de correo), responsable de aceptar los correos electrónicos entrantes entre servidores o individuos utilizando SMTP. Por otro lado, Dovecot es un MDA (Agente de entrega de correo), este se encarga de gestionar el correo saliente y enviarlo al servidor de destino.
 
-* Instalación de paquetes necesarios 
+## Instalación de paquetes necesarios 
 
 ```sh
 sudo yum -y install postfix
@@ -81,19 +84,19 @@ Para configurar y editar el archivo principal de postfix usamos el comando vim:
 vim main.cf
 ```
 
-Una vez dentro vamos ha descomentar, editar las líneas de código necesarias. Al final del proceso esto permitirá que las líneas se ejecuten y cumplan su función.
+Una vez dentro vamos ha descomentar, editar las líneas de código necesarias. Al final del proceso, esto permitirá que las líneas se ejecuten y cumplan su función.
 
-* Línea 95, agregamos el nombre del hostname de nuestro servidor.
+Línea 95: Agregamos el nombre del hostname de nuestro servidor.
 
 ```sh
 myhostname = dnieves 
  ```
-* Línea 102, añadimos el nombre de dominio.
+Línea 102, añadimos el nombre de dominio.
 
 ```sh
 mydomain = centos.org
 ```
-* Línea 118, borramos el #
+Línea 118, borramos el #
 
 ```sh
 myorigin = $mydomain
@@ -108,22 +111,22 @@ Línea 135, comentamos con un #
 ```sh
 #inet_interfaces = localhost
 ```
-* Línea 138, agregamos la versión del Protocolo de Internet para identificar los dispositivos de red.
+Línea 138: Agregamos la versión del Protocolo de Internet para identificar los dispositivos de red.
 
 ```sh
 inet_protocols = ipv4
 ```
 
-* Línea 135, comentamos con un #
+Línea 135, comentamos con un #
 ```sh
-#inet_interfaces = all
+inet_interfaces = all
 ```
-* Línea 183, ponemos el #
+Línea 183, ponemos el #
 
 ```sh
 #mydestination
 ```
-* Línea 183 borramos el #
+Línea 183: borramos el #
 ```sh
 #mydestination = $myhostname, localhost.$mydomain, localhost
 ```
@@ -138,12 +141,12 @@ Línea 438, borramos el #
 ```sh
 home_mailbox = Maildir/
 ```
-Línea 593 añadimos la siguiente línea.
+Línea 593: Añadimos la siguiente línea.
 
 ```sh
 smtpd_banner = $myhostname ESMTP
 ```
-* Edición de líneas al final,y ponemos :wq para que se guarden los cambios.
+Edición de líneas al final,y ponemos :wq para que se guarden los cambios.
 
 ```
 smtp_tls_security_level = may
@@ -161,19 +164,19 @@ smtpd_sasl_local_domain = $myhostname
 smtpd_recipient_restrictions = permit_mynetworks, permit_auth_destination, permit_sasl_authenticated, reject
 ```
 
-* Cambiar la red interna es necesario cuando utilizamos postfix y dovecot ya que garantiza que la función sea más rápida y eficiente.
+Cambiar la red interna es necesario cuando utilizamos Postfix y Dovecot, ya que garantiza que la función sea más rápida y eficiente.
 ```sh
 nmtui
 ```
 ![Captura de pantalla 2025-01-25 060435](https://github.com/user-attachments/assets/8d5b9b5d-9611-4370-b767-b72c49b6c531)
 
-* Para verificar que la dirección IP se haya cambiado correctamente, ingresamos en la configuración de nuestra máquina virtual en este caso, CentOS STREAM 9
+Para verificar que la dirección IP se haya cambiado correctamente, ingresamos en la configuración de nuestra máquina virtual; en este caso, CentOS STREAM 9
 
 ![Captura de pantalla 2025-01-19 221255](https://github.com/user-attachments/assets/56296aa5-4e95-4f3a-829f-84441f127a4b)
 
 Configuración del archivo DHCP
 
-Esta sección es importante , ya que configura archivos que tienen fallos en el sistema asegurando de que los dispositivos conectados a la red tengan un mejor rendimiento.
+Esta sección es importante, ya que configura archivos que tienen fallos en el sistema, asegurando de que los dispositivos conectados a la red tengan un mejor rendimiento.
 
 ```
 sudo dhcpd -d -cf /etc/dhcp/dhcpd.conf
@@ -183,7 +186,7 @@ sudo dhcpd -d -cf /etc/dhcp/dhcpd.conf
 ![Captura de pantalla 2025-01-22 221016](https://github.com/user-attachments/assets/49510239-9e57-4290-9c59-152a836a75a7)
 
 
-## Verificación del estatus de dependencias 
+## Verificación de dependencias 
 
 ```sh
 systemctl status dhcpd
@@ -228,7 +231,7 @@ Ingresamos a la carpeta de configuración de Dovecot a través de /etc
 cd /etc/dovecot
 ```
 
-Editamos el archivo dovecot con el comando vim
+Editamos el archivo dovecot con el comando vim.
 
 ```
 vim dovecot.conf
@@ -238,9 +241,9 @@ Procedemos a descomentar en la línea 30 y eliminamos los ::
 ```
 listen = *
 ```
-Presionamos :wq para guardar y salir
+Presionamos :wq para guardar y salir.
 
-Después nos ubicamos en el archivo de configuración principal de dovecot y editamos el archivo con vim 
+Después nos ubicamos en el archivo de configuración principal de Dovecot y editamos el archivo con vim.
 
 ```
 cd conf.d
@@ -249,11 +252,11 @@ cd conf.d
 ```
 vim 10-auth.conf
 ```
-Lina 10 descomentamos el #
+Lina 10, descontentamos el #
 ```
 disable_plaintext_auth = yes
 ```
-linea 100, borramos numeral y agregamos login al final
+Línea 100, borramos numeral y agregamos login al final
 
 ```
 auth_mechanisms = plain login
@@ -263,17 +266,17 @@ Ingresamos al archivo vim 10-mail.conf y lo modificamos.
 ```
 vim 10-mail.conf
 ```
-línea 30 descomentamos el # y añadimos maildir:~/Maildir
+línea 30: descomentamos el # y añadimos maildir:~/Maildir
 
 ```
 mail_location = maildir:~/Maildir
 ```
 
-Prosegimos con el siguiente comando 
+Prosegimos con el siguiente comando. 
 ```
 vim 10-master.conf
 ```
-Descomentamos las líneas 107 - 109 y debajo del mode = 0666 agregamos lo siguiente:
+Descomentamos las líneas 107-109 y debajo del mode = 0666 agregamos lo siguiente:
 
 ```
 user = postfix
@@ -343,7 +346,7 @@ Mostrar usuarios creados
 
 ![image](https://github.com/user-attachments/assets/4382b7eb-e58a-498c-90c7-e48ced8a7a85)
 
-## Envio de mensajes 
+## Envío de mensajes 
 
 Para enviar los paquetes ingresamos a un usuario creado.
 
@@ -400,9 +403,10 @@ sudo systemctl status plexmediaserver
 Configurar el firewall 
 **Si tienes un firewall habilitado, necesitas abrir el puerto que utiliza Plex ****(por defecto, el puerto 32400).**
 **Abrir el puerto de Plex**
+
 ```
 sudo firewall-cmd --zone=public --add-port=32400/tcp –permanent
-``
+```
 
 Recargar el firewall:
 
@@ -420,8 +424,10 @@ Abrimos nuestro navegador y ingresamos la siguiente dirección para ingresar a P
 
 ![Captura de pantalla 2025-01-25 071721](https://github.com/user-attachments/assets/e1915b19-279b-45c9-b9cc-4f4c4057f05b)
  
-# Instalación del servidor Issabel en VirtualBox
+# Servidor de comucación ISSABEL
 
+Issabel es un versátil software libre y de código abierto que facilita las comunicaciones unificadas, ofreciendo la flexibilidad para mejorar la funcionalidad con complementos adaptados a sus requisitos únicos. Potencie sus comunicaciones con la capacidad de crear complementos personalizados o aprovechar la experiencia colectiva de la comunidad para el desarrollo. (Issabel Project – Unified Communications And More. . ., 2024)
+Instalación del servidor Issabel en VirtualBox
 Abrimos nuestro navegador web y nos dirigimos a la página oficial para descargarlo mediante el siguiente enlace: https://www.issabel.org/
 
 ## Creación de máquina virtual en VirtualBox
@@ -486,9 +492,10 @@ Agregamos el número de extensión de usuario que vamos a crear para facilitar l
 
 ![Captura de pantalla 2025-01-28 121454](https://github.com/user-attachments/assets/a53a9fda-5b3e-4293-bcfb-d6915d38a5ba)
 
-# Instalacion de DNS
+# Instalación de DNS
 
-Descargamos el paquete de bind, aunque también añadiremos el paquete bind-utils, para tener más utilidades mas intere4santes.
+Como una guía telefónica, un sistema de nombres de dominio (DNS) hace de puente entre los humanos y los ordenadores al vincular los [nombres de dominio](https://www.hostinger.mx/tutoriales/que-es-un-dominio-web) con sus respectivas direcciones de Protocolo de Internet (IP).
+Descargamos el paquete de bind, aunque también añadiremos el paquete bind-utils, para tener más utilidades mas intere4santes.(B & B, 2024b)
 
 ```
 sudo yum install -y bind bind-utils
@@ -541,7 +548,7 @@ systemctl status named
 
 Configuración del del protocolo de internet
 
-Ubicamos la versión ipv4, ya que con ese puerto vamos ah trabajar en su mayoría 
+Seleccionamos  la versión ipv4, ya que con esa sección vamos ha trabajar en su mayoría. 
 
 
 ## Instalación de FTP
@@ -583,12 +590,13 @@ Con el comando nslookup podemos visualizar la resolución de nombres de cualquie
 
 
 CentOS 9 como servidor de nombres del dominio de la red local
-CReamos un archivo de base de datos en formato texto), named.dominio.lan, en la ruta /var/named para asociarla aun dominio 
+Creamos un archivo de base de datos en formato texto (named.dominio.lan) en la ruta /var/named para asociarla aun dominio.
 
 ```
 sudo nano /var/named/named.dominio.lan
 ```
 Ponemos también su estructura y los datos que corresponden
+
 ![image](https://github.com/user-attachments/assets/fe29687d-cdcb-4005-99a4-12ce1badd0d1)
 
 ```
@@ -607,9 +615,11 @@ ns.dominio.lan.       IN      A       192.168.100.18
 router.dominio.lan.   IN      A       192.168.1.1
 nas.dominio.lan.      IN      A       192.168.1.2
 centos9.dominio.lan.  IN      A       192.168.100.18
+
 ```
 
 Con el comando named-checkzone comprobamos la sintaxis del archivo, en el cual indicamos el dominio y el nombre del archivo.
+
 ```
 sudo named-checkzone dominio.lan /var/named/named.dominio.lan
 zone dominio.lan/IN: loaded serial 1
@@ -620,9 +630,10 @@ Ahora ya podemos incluir este archivo de zona en el archivo named.conf, así que
 
 ```
 sudo nano /etc/named.conf
-
+```
 Ingresamos al final del archivo y ubicamos el dominio
 
+```
 zone "dominio.lan" IN {
         type master;
         file "named.dominio.lan";
@@ -647,8 +658,10 @@ ping geniussolutions.net
 ![Captura de pantalla 2025-01-29 014825](https://github.com/user-attachments/assets/9da296f6-0363-4664-98b3-40638c156938)
 
 Resolución inversa de nombres en CentOS 9
+
 ```
 nslookup 192.168.100.18
+```
 ** server can't find 18.100.168.192.in-addr.arpa: NXDOMAIN
 Guardados los cambios comprobamos la sintaxis del nuevo archivo:
 
@@ -659,24 +672,30 @@ OK
 ![Captura de pantalla 2025-01-29 020622](https://github.com/user-attachments/assets/c8c6d567-567e-4db5-8311-dab50df5af1b)
 
 Ya podemos añadir esta zona de resolución inversa editando de nuevo el archivo named.conf:
-
+```
 ~$ sudo nano /etc/named.conf
+```
 A continuación de la definición de zona directa que incluimos anteriormente, añadiremos la siguiente:
 
-
+```
 zone "1.168.192.in-addr.arpa" {
         type master;
         file "named.1.168.192";
 };
 
+```
 ![Captura de pantalla 2025-01-29 021459](https://github.com/user-attachments/assets/b43edc61-b0d5-4379-bfc9-356346518e6b)
 
 Guardamos los cambios y comprobamos la configuración:
 
+```
 ~$ sudo named-checkconf
+```
 Recargamos la configuración del servicio named:
 
+```
 ~$ sudo systemctl reload named
+```
 
 Instalación de FTP
 Descargamos el paquete de ftp con el siguiente comando:
@@ -705,8 +724,6 @@ El comando añade de forma permanente el servicio FTP a la zona pública de fire
 sudo firewall-cmd --zone=public --add-service=ftp --permanent
 ```
 ```
-```
-```
 sudo firewall-cmd --reload
 ```
 Inatalsmos el repositario de EPEL
@@ -719,15 +736,32 @@ sudo yum install filezilla
 ``` 
 ![Captura de pantalla 2025-01-18 183718](https://github.com/user-attachments/assets/79718932-5e94-488e-afb0-3125bd85167a)
 
-Inciamos la aplicación FileZilla
+Iniciamos la aplicación FileZilla
 ```
 filelzilla
 ```
+
 ![Captura de pantalla 2025-01-18 183749](https://github.com/user-attachments/assets/12b306f5-7540-408d-a813-79f8763b50a2)
 
+Abrimos la aplicación la de filezilla y accedemos con nuestro datos: direccion ip usuario y contraseña para enviar mensajes.
 
+![image](https://github.com/user-attachments/assets/c3edec31-413d-4db8-b110-2f38f29479d4)
 
+Creamos un archivo para la verificación de compartir archivos.
 
+![image](https://github.com/user-attachments/assets/687ebd0a-7e8c-4c36-9a21-8ad90c82ebf9)
+
+Como se observa lo creamos en Documentos por ende en FileZilla ubicamos la misma y lo enviaremos a nuestro cliente en Windows.
+
+![image](https://github.com/user-attachments/assets/a950ab4e-14a5-4858-a841-d03fe240c8bc)
+
+![image](https://github.com/user-attachments/assets/7f089a24-f7ed-4d2c-9071-938dcfcc4f5b)
+
+Y se puede realizar desde el cliente hasta nuestro servidor, intentaremos hacerlo con el mismo archivo, pero modificado.
+
+![image](https://github.com/user-attachments/assets/bce26afe-3262-4092-8aff-55c6f014af24)
+
+![image](https://github.com/user-attachments/assets/d8837fc5-7f09-467b-bd38-ef2db501763e)
 
 # Conclusióm
 
@@ -735,7 +769,35 @@ A través de la instalación de estos servidores, hemos tenido la oportunidad de
 Además la experiencia aprendida nos puede abrir mas puertas en el ámbito laboral, por el hecho tener habilidades conocimientos  nos hace competitivos para las empresas.
 
 # Recomendaciones 
-* Disponer de un tamaño de memoria de 32 GB y de 64 GB Para instalar estos servidores y que permitan un mejor rendimiento.
-* Tener una dirección IP, es esencial para comunicarnos con otros dispositivos o plataformas.
+* Disponer de un tamaño de memoria de 32 GB y de 64 GB para instalar estos servidores y que permitan un mejor rendimiento.
+* Estar conectada mediante el cable de ethernet es esencial para el correcto funcionamiento de estos  servidores.
+* Actualizar los sistemas operativos para mejorar la eficiencia del sistema. 
+* Generar contraseñas fáciles de recordar y evitar problemas de acceso.
 
+# Referencias
 
+[1]FuckTutospc. (2024, 20 julio). CONFIGURACION DEL SERVICIO CORREO DE POSTFIX EN CENTOS 9 [Vídeo]. YouTube. https://www.youtube.com/watch?v=bJ4t9PZewsA
+
+[2] Fernández, Y. (2023, 2 junio). Plex, qué es y cómo funciona. Xataka. https://www.xataka.com/basics/plex-que-es-y-como-funciona
+
+[3] Orovengua, J. (s. f.). Cómo configurar un servidor de correo con Postfix y Dovecot para diferentes necesidades - LinuxParty.
+
+[4] https://www.linuxparty.es/29-internet/9093-como-configurar-un-servidor-de-correo-con-postfix-y-dovecot-para-diferentes-necesidades.html
+
+[5]Cómo configurar un servidor de correo electrónico Postfix con Dovecot. (s. f.). https://es.linux-console.net/?p=5648
+
+[6] Cómo configurar un servidor de correo con Postfix y Dovecot para diferentes requerimientos. (s. f.-b). https://es.linux-console.net/?
+
+[7]p=9428#google_vignette
+
+[8]DANILO YEPES CARDONA. (2025, 8 enero). Configuración de una central telefónica PBX  con ISSABEL [Vídeo]. YouTube. 
+
+[9] https://www.youtube.com/watch?v=HgdFy_ed6yY B, G., & B, G. (2024b, septiembre 11). ¿Qué es DNS y cómo funciona? Tutoriales Hostinger. https://www.hostinger.mx/tutoriales/que-es-dns
+
+[10] https://comoinstalar.me/como-instalar-el-servidor-dns-bind-en-centos-9/
+
+[11]https://www.adslzone.net/como-se-hace/plataformas-tv/instalar-configurar-plex/
+
+[12]Issabel Project – Unified Communications and more. . . (2024, 26 abril). Issabel.org. https://www.issabel.org/
+
+[13] Ip, M. (2024, 21 junio). ▷ Issabel: Qué es, cómo funciona y Ventajas - Mas IP. Más IP. https://www.masip.es/blog/que-es-issabel/

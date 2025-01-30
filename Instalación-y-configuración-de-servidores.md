@@ -414,17 +414,22 @@ Recargar el firewall:
 sudo firewall-cmd --reload
 ```
 
-Acceder a la interfaz web de Plex
+Acceder a la interfaz web de Plex 
 
-Abrimos nuestro navegador y ingresamos la siguiente dirección para ingresar a Plex
+Abrimos nuestro navegador y ingresamos la siguiente dirección para ingresar a Plex.
 
 ```
- http://<192.168.100.254:32400/web
+ http://192.168.1.3:32400/web
 ```
 
-![Captura de pantalla 2025-01-25 071721](https://github.com/user-attachments/assets/e1915b19-279b-45c9-b9cc-4f4c4057f05b)
+## Evidencia de configuración
+
+Mediante el servidor Plex vamos a subir un video, en el cual demuestra el correcto funcionamiento de los herramientas. Dicho Video servirá como evidencia visual de que están operando las funcionalidades.
  
-# Servidor de comucación ISSABEL
+![Imagen de WhatsApp 2025-01-29 a las 13 38 54_f2c3b5f0](https://github.com/user-attachments/assets/f93a7473-68e4-4e05-9e4f-d289a54a8fba)
+
+ 
+# Servidor de comunicación ISSABEL
 
 Issabel es un versátil software libre y de código abierto que facilita las comunicaciones unificadas, ofreciendo la flexibilidad para mejorar la funcionalidad con complementos adaptados a sus requisitos únicos. Potencie sus comunicaciones con la capacidad de crear complementos personalizados o aprovechar la experiencia colectiva de la comunidad para el desarrollo. (Issabel Project – Unified Communications And More. . ., 2024)
 Instalación del servidor Issabel en VirtualBox
@@ -631,7 +636,7 @@ Ahora ya podemos incluir este archivo de zona en el archivo named.conf, así que
 ```
 sudo nano /etc/named.conf
 ```
-Ingresamos al final del archivo y ubicamos el dominio
+Ingresamos al final del archivo y ubicamos el dominio.
 
 ```
 zone "dominio.lan" IN {
@@ -643,7 +648,7 @@ zone "dominio.lan" IN {
 
 ![image](https://github.com/user-attachments/assets/0cda1272-2058-4910-88f4-58f4ca5a5b39)
 
-Guardamos los cambios y infresamos en named-checkconf:
+Guardamos los cambios y ingresamos en named-checkconf:
 ```
 sudo named-checkconf
 ```
@@ -788,9 +793,9 @@ Además la experiencia aprendida nos puede abrir mas puertas en el ámbito labor
 
 [6] Cómo configurar un servidor de correo con Postfix y Dovecot para diferentes requerimientos. (s. f.-b). https://es.linux-console.net/?
 
-[7]p=9428#google_vignette
+[7] mp=9428#google_vignette
 
-[8]DANILO YEPES CARDONA. (2025, 8 enero). Configuración de una central telefónica PBX  con ISSABEL [Vídeo]. YouTube. 
+[8] DANILO YEPES CARDONA. (2025, 8 enero). Configuración de una central telefónica PBX  con ISSABEL [Vídeo]. YouTube. 
 
 [9] https://www.youtube.com/watch?v=HgdFy_ed6yY B, G., & B, G. (2024b, septiembre 11). ¿Qué es DNS y cómo funciona? Tutoriales Hostinger. https://www.hostinger.mx/tutoriales/que-es-dns
 

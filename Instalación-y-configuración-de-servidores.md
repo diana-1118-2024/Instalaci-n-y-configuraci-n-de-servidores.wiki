@@ -768,7 +768,7 @@ Y se puede realizar desde el cliente hasta nuestro servidor, intentaremos hacerl
 
 ![image](https://github.com/user-attachments/assets/d8837fc5-7f09-467b-bd38-ef2db501763e)
 
-# Conclusióm
+# Conclusión
 
 A través de la instalación de estos servidores, hemos tenido la oportunidad de familiarizarnos con herramientas fundamentales que pueden ser implementadas en un futuro, especialmente en la tecnología ya que está en constante evolución. Esta Este aprendizaje se convierte en una herramienta valiosa que podemos aprovecharlo para potenciar la comunicación y generar estrategias.
 Además la experiencia aprendida nos puede abrir mas puertas en el ámbito laboral, por el hecho tener habilidades conocimientos  nos hace competitivos para las empresas.

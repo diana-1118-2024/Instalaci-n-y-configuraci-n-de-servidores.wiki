@@ -168,8 +168,6 @@ Cambiar la red interna es necesario cuando utilizamos Postfix y Dovecot, ya que 
 ```sh
 nmtui
 ```
-![Captura de pantalla 2025-01-25 060435](https://github.com/user-attachments/assets/8d5b9b5d-9611-4370-b767-b72c49b6c531)
-
 Para verificar que la dirección IP se haya cambiado correctamente, ingresamos en la configuración de nuestra máquina virtual; en este caso, CentOS STREAM 9.
 
 ### Configuración del archivo DHCP
@@ -340,13 +338,9 @@ mkdir nombre de usuario
 ```
 passwd nombre de usuario
 ```
-Mostrar usuarios creados
-
-![image](https://github.com/user-attachments/assets/4382b7eb-e58a-498c-90c7-e48ced8a7a85)
 
 ## Envío de mensajes 
-
-Para enviar los paquetes ingresamos a un usuario creado.
+Una vez creado los usuarios, procedemos a enviar mensajes entre ellos.
 
 ```
 su Diana
@@ -454,8 +448,6 @@ Después nos aparecerá una ventana, el cual indica que está iniciándose el si
 Establecimos la contraseña para el usuario root y para la cuenta del usuario, añadimos el disco duro que anteriormente creamos, elegimos la versión a instalar (en este caso, la versión 16)
 
 Hacemos clic en continuar para que se instale.
-
-![Captura de pantalla 2025-01-26 185753](https://github.com/user-attachments/assets/46a7967d-27ab-4628-a0b9-9259fcf12abb)
 
 ## Registro de usuarios
 
@@ -739,21 +731,11 @@ Abrimos la aplicación la de filezilla y accedemos con nuestros datos: direcció
 
 ![image](https://github.com/user-attachments/assets/c3edec31-413d-4db8-b110-2f38f29479d4)
 
-Creamos un archivo para la verificación de compartir archivos.
-
-![image](https://github.com/user-attachments/assets/687ebd0a-7e8c-4c36-9a21-8ad90c82ebf9)
-
-Como se observa, lo creamos en Documentos; por ende, en FileZilla ubicamos la misma y lo enviaremos a nuestro cliente en Windows.
+ Seleccionamos el archivo que se quiere enviar y arrastramos hacía la carpeta el panel derecho para trasferirlo al cliente de windosws, el cual si pudo visualizarlo de manera correcta.
+![image](https://github.com/user-attachments/assets/7f089a24-f7ed-4d2c-9071-938dcfcc4f5b)
 
 ![image](https://github.com/user-attachments/assets/a950ab4e-14a5-4858-a841-d03fe240c8bc)
 
-![image](https://github.com/user-attachments/assets/7f089a24-f7ed-4d2c-9071-938dcfcc4f5b)
-
-Y se puede realizar desde el cliente hasta nuestro servidor, intentaremos hacerlo con el mismo archivo, pero modificado.
-
-![image](https://github.com/user-attachments/assets/bce26afe-3262-4092-8aff-55c6f014af24)
-
-![image](https://github.com/user-attachments/assets/d8837fc5-7f09-467b-bd38-ef2db501763e)
 
 # Conclusión
 
@@ -776,20 +758,21 @@ Además la experiencia aprendida nos puede abrir más puertas en el ámbito labo
 
 [4] https://www.linuxparty.es/29-internet/9093-como-configurar-un-servidor-de-correo-con-postfix-y-dovecot-para-diferentes-necesidades.html
 
-[5]Cómo configurar un servidor de correo electrónico Postfix con Dovecot. (s. f.). https://es.linux-console.net/?p=5648
+[5] Cómo configurar un servidor de correo electrónico Postfix con Dovecot. (s. f.). https://es.linux-console.net/?p=5648
 
 [6] Cómo configurar un servidor de correo con Postfix y Dovecot para diferentes requerimientos. (s. f.-b). https://es.linux-console.net/?
 
 [7] mp=9428#google_vignette
 
 [8] DANILO YEPES CARDONA. (2025, 8 enero). Configuración de una central telefónica PBX  con ISSABEL [Vídeo]. YouTube. 
+https://www.youtube.com/watch?v=HgdFy_ed6yY
 
-[9] https://www.youtube.com/watch?v=HgdFy_ed6yY B, G., & B, G. (2024b, septiembre 11). ¿Qué es DNS y cómo funciona? Tutoriales Hostinger. https://www.hostinger.mx/tutoriales/que-es-dns
+[9]  B, G., & B, G. (2024b, septiembre 11). ¿Qué es DNS y cómo funciona? Tutoriales Hostinger. https://www.hostinger.mx/tutoriales/que-es-dns
 
 [10] https://comoinstalar.me/como-instalar-el-servidor-dns-bind-en-centos-9/
 
-[11]https://www.adslzone.net/como-se-hace/plataformas-tv/instalar-configurar-plex/
+[11] https://www.adslzone.net/como-se-hace/plataformas-tv/instalar-configurar-plex/
 
-[12]Issabel Project – Unified Communications and more. . . (2024, 26 abril). Issabel.org. https://www.issabel.org/
+[12] Issabel Project – Unified Communications and more. . . (2024, 26 abril). Issabel.org. https://www.issabel.org/
 
 [13] Ip, M. (2024, 21 junio). ▷ Issabel: Qué es, cómo funciona y Ventajas - Mas IP. Más IP. https://www.masip.es/blog/que-es-issabel/

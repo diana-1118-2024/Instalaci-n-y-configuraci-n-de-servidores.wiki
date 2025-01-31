@@ -170,11 +170,9 @@ nmtui
 ```
 ![Captura de pantalla 2025-01-25 060435](https://github.com/user-attachments/assets/8d5b9b5d-9611-4370-b767-b72c49b6c531)
 
-Para verificar que la dirección IP se haya cambiado correctamente, ingresamos en la configuración de nuestra máquina virtual; en este caso, CentOS STREAM 9
+Para verificar que la dirección IP se haya cambiado correctamente, ingresamos en la configuración de nuestra máquina virtual; en este caso, CentOS STREAM 9.
 
-![Captura de pantalla 2025-01-19 221255](https://github.com/user-attachments/assets/56296aa5-4e95-4f3a-829f-84441f127a4b)
-
-Configuración del archivo DHCP
+### Configuración del archivo DHCP
 
 Esta sección es importante, ya que configura archivos que tienen fallos en el sistema, asegurando de que los dispositivos conectados a la red tengan un mejor rendimiento.
 
@@ -243,7 +241,7 @@ listen = *
 ```
 Presionamos :wq para guardar y salir.
 
-Después nos ubicamos en el archivo de configuración principal de Dovecot y editamos el archivo con vim.
+Después nos ubicamos en el archivo de configuración principal de dovecot y editamos el archivo con vim.
 
 ```
 cd conf.d
@@ -256,7 +254,7 @@ Lina 10, descontentamos el #
 ```
 disable_plaintext_auth = yes
 ```
-Línea 100, borramos numeral y agregamos login al final
+Línea 100, borramos numeral y agregamos login al final.
 
 ```
 auth_mechanisms = plain login
@@ -272,7 +270,7 @@ línea 30: descomentamos el # y añadimos maildir:~/Maildir
 mail_location = maildir:~/Maildir
 ```
 
-Prosegimos con el siguiente comando. 
+Proseguimos con el siguiente comando. 
 ```
 vim 10-master.conf
 ```
@@ -333,7 +331,7 @@ Una vez creado el archivo, vamos a configurar la ubicación de almacenamiento de
 echo 'export MAIL=$HOME/Maildir' >> /etc/profile.c/mail.sh
 ```
 
-## Creación de usuarios para el envío de correo electrónicos
+### Creación de usuarios para el envío de correo electrónicos
 
 En esta sección vamos a crear los usuarios con sus respectivas contraseñas y enviar correos electrónicos y  datos, para eso utilizamos el siguiente comando:
 ```
@@ -370,6 +368,7 @@ cat dead.letter
 
 
 ## Instalación PLEX
+
 Plex es una aplicación con la que puedes convertir tu ordenador en un centro multimedia utilizando el contenido digital que tengas en él.
 
 Añadimos el repositorio de PleX a nuestro sistema.
@@ -396,13 +395,14 @@ Iniciar el servicio
 ```
 sudo systemctl start plexmediaserver
 ```
-Verificar el estado del servicio
+Verificar el estado del servidor
 ```
 sudo systemctl status plexmediaserver
 ```
 Configurar el firewall 
-**Si tienes un firewall habilitado, necesitas abrir el puerto que utiliza Plex ****(por defecto, el puerto 32400).**
-**Abrir el puerto de Plex**
+Si tenemos el firewall habilitado, necesitas abrir el puerto que utiliza Plex (por defecto, el puerto 32400).
+
+Abrir el puerto de Plex
 
 ```
 sudo firewall-cmd --zone=public --add-port=32400/tcp –permanent
@@ -431,36 +431,27 @@ Mediante el servidor Plex vamos a subir un video, en el cual demuestra el correc
  
 # Servidor de comunicación ISSABEL
 
-Issabel es un versátil software libre y de código abierto que facilita las comunicaciones unificadas, ofreciendo la flexibilidad para mejorar la funcionalidad con complementos adaptados a sus requisitos únicos. Potencie sus comunicaciones con la capacidad de crear complementos personalizados o aprovechar la experiencia colectiva de la comunidad para el desarrollo. (Issabel Project – Unified Communications And More. . ., 2024)
+Issabel es un versátil software libre y de código abierto que facilita las comunicaciones unificadas, ofreciendo la flexibilidad para mejorar la funcionalidad con complementos adaptados a sus requisitos únicos. Potencie sus comunicaciones con la capacidad de crear complementos personalizados o aprovechar la experiencia colectiva de la comunidad para el desarrollo.  (Issabel Project – Unified Communications And More. . ., 2024)
+
 Instalación del servidor Issabel en VirtualBox
+
 Abrimos nuestro navegador web y nos dirigimos a la página oficial para descargarlo mediante el siguiente enlace: https://www.issabel.org/
 
 ## Creación de máquina virtual en VirtualBox
 
-Seleccionamos en "Nuevo" en VirtualBox para generar una nueva máquina virtualy le asignamos un nombre y elegimos el tipo de sistema operativo.
+Seleccionamos en "Nuevo" en VirtualBox para generar una nueva máquina virtual y le asignamos un nombre y elegimos el tipo de sistema operativo.
 
 ## Asignación de recursos 
  
-De la misma manera, le ponemos el tamaño de memoria RAM y disco duro que vamos a ocupar junto con otras configuraciones y hacemos click en iniciar. 
+De la misma manera, le ponemos el tamaño de memoria RAM y disco duro que vamos a ocupar junto con otras configuraciones y hacemos clic en iniciar. 
 
 ## Inicio del sistema
 
-Después nos aparecerá esta ventana, el cual indica que está iniciándose el sistema.
-
-![Captura de pantalla 2025-01-26 184859](https://github.com/user-attachments/assets/187b49d9-b9ef-4638-a7d8-0fa8a81633c7)
-
-
-## Método de instalación
-
-Una vez iniciado, el sistema nos irá guiando paso a paso en el proceso de la instalación.
+Después nos aparecerá una ventana, el cual indica que está iniciándose el sistema.
 
 ## Configuración de contraseñas
 
 Establecimos la contraseña para el usuario root y para la cuenta del usuario, añadimos el disco duro que anteriormente creamos, elegimos la versión a instalar (en este caso, la versión 16)
-
-
-![Captura de pantalla 2025-01-26 220546](https://github.com/user-attachments/assets/6396fa6b-c677-4872-874a-0cb7b21ce345)
- 
 
 Hacemos clic en continuar para que se instale.
 
@@ -468,30 +459,26 @@ Hacemos clic en continuar para que se instale.
 
 ## Registro de usuarios
 
-En esta sección nos aparecerá una ventana en el cual tendremos que crear una nueva contraseña para el usuario root con permisos administrativos y para el usuario admin para que gestione mediante la interfaz web.
+En esta sección, creamos una nueva contraseña para el usuario root con permisos administrativos y para el usuario admin, quien se encargará de gestionar la interfaz web.
 
 ## Proceso de instalación
 
 Una vez configuradas y ubicadas todas las opciones necesarias, la instalación se iniciará automáticamente. El sistema se configurará según la información proporcionada, creará una copia de seguridad de todos los archivos necesarios y, al finalizar el proceso, se reiniciará para aplicar los cambios.
 
 
-Después de reiniciarse, aparecerá una ventana donde debes ingresar el usuario root y la contraseña. Esto te proporcionará información detallada del sistema, incluida la dirección IP.
-
-![image](https://github.com/user-attachments/assets/8cfacec3-d5be-4539-ae50-884497c12be1)
+Después de reiniciarse, aparecerá una ventana donde debes ingresar el usuario root y la contraseña. Esto te proporcionará información detallada del sistema, incluida la dirección IP (192.168.100.45)
 
 Acceso al servidor de Isabel
 
-Abrimos nuestro navegador y accedemos a https://192.168.45 para entrar a la interfaz web de administración del sistema Issabel. A través de esta interfaz, podemos gestionar todas las funcionalidades del sistema. Ingresamos con el usuario admin y la contraseña que creamos previamente para acceder a toda la información del servidor Issabel.
+Abrimos nuestro navegador y accedemos a https://192.168.100.45 para entrar a la interfaz web de administración del sistema Issabel. A través de esta interfaz, podemos gestionar todas las funcionalidades del sistema. Ingresamos con el usuario admin y la contraseña que creamos previamente.
  
 ## Configuración de extensión telefónica   
 
-Accedemos en la configuración de PBX en el apartado de aplicaciones en extensiones y ponemos en enviar. 
+Accedemos a la configuración de PBX en el apartado de aplicaciones en extensiones y ponemos en enviar. 
 
 ## Añadir extensión
 
-Agregamos el número de extensión de usuario que vamos a crear para facilitar la comunicación, lo cual es fundamental para identificar de manera única a cada usuario. Esto nos permite gestionar y contactar a cada persona de forma rápida y eficiente dentro del servidor. Por ejemplo, en este caso hemos añadimos al usuario Margarita con su extensión que es 7071 y así hacemos sucesivamente con los otros usurauios. 
-
-![Captura de pantalla 2025-01-28 115506](https://github.com/user-attachments/assets/a8727a47-26da-4342-8c33-c949d36a8010)
+Agregamos el número de extensión de usuario que vamos a crear para facilitar la comunicación, lo cual es fundamental para identificar de manera única a cada usuario. Esto nos permite gestionar y contactar a cada persona de forma rápida y eficiente dentro del servidor. Por ejemplo, en este caso hemos añadido al usuario Margarita con su extensión que es 7072, y así hacemos sucesivamente con los otros usuarios. 
 
 ## Visualización de los usuarios creados.
 
@@ -500,7 +487,7 @@ Agregamos el número de extensión de usuario que vamos a crear para facilitar l
 # Instalación de DNS
 
 Como una guía telefónica, un sistema de nombres de dominio (DNS) hace de puente entre los humanos y los ordenadores al vincular los [nombres de dominio](https://www.hostinger.mx/tutoriales/que-es-un-dominio-web) con sus respectivas direcciones de Protocolo de Internet (IP).
-Descargamos el paquete de bind, aunque también añadiremos el paquete bind-utils, para tener más utilidades mas intere4santes.(B & B, 2024b)
+Descargamos el paquete de bind, aunque también añadiremos el paquete bind-utils, para tener más utilidades más interesantes. (B & B, 2024b)
 
 ```
 sudo yum install -y bind bind-utils
@@ -512,7 +499,7 @@ Arrancamos el sistema
 sudo systemctl enable named
 ```
 Configurar el firewall
-El firewalld sabe estar activo, sin embargo es recomendable agregar una regla que permita el ingreso al servidor.
+El firewalld sabe estar activo; sin embargo, es recomendable agregar una regla que permita el ingreso al servidor.
 
 ```
 sudo firewall-cmd --permanent --zone=public --add-service=dns
@@ -520,44 +507,40 @@ sudo firewall-cmd --permanent --zone=public --add-service=dns
 ```
 sudo firewall-cmd --reload
 ```
-## Configuración del servidor DNS Bind
-Abrimos el archivo principal mediante  /etc/named.conf
+## Configuración del servidor DNS
+Abrimos el archivo principal mediante /etc/named.conf
 
 ```
 sudo nano /etc/named.conf
 ```
-En primer lugar permitiremos que el servicio escuche peticiones de red desde todas las interfaces disponibles, ya que por defecto sólo permite conexiones desde el adaptador loopback, es decir, desde la propia máquina local. Para ello buscaremos las directivas listen-on y listen-on-v6  ( )
+En primer lugar, configuraremos el servicio para que acepte solicitudes de red desde todas las interfaces disponibles. Por defecto, el servicio solo permite conexiones desde el adaptador loopback, es decir, desde la propia máquina local. Para habilitar esta funcionalidad, modificaremos las directivas listen-on y listen-on-v6
 ```
 #       listen-on port 53 { 127.0.0.1; };
 #       listen-on-v6 port 53 { ::1; };
 ```
 
-Cambiamos los valores de esta sección y ubicamos any para que todas las columnas de los clientes sean trasmitidas.
+Cambiamos los valores de esta sección y ubicamos **any** para que todas las columnas de los clientes sean transmitidas.
 
 ```
 allow-query     { any; };
 ```
 
-Después guardamos los cambios 
+Después guardamos los cambios. 
 
-Para verificar que no haya errores en el sistemas ejecutamos el siguiente comando, el cual si se visualiza ninguna salida quiere decir que esta correcta la configuración.
+Para verificar que no haya errores en el sistemas ejecutamos el siguiente comando, el cual si no se visualiza ninguna salida, quiere decir que está correcta la configuración.
 
 ```
 sudo named-checkconf
 ```
 
-Verificación del status
+Verificación del estado
 ```
 systemctl status named
 ```
 
-Configuración del del protocolo de internet
+Configuración del Protocolo de Internet
 
-Seleccionamos  la versión ipv4, ya que con esa sección vamos ha trabajar en su mayoría. 
-
-
-## Instalación de FTP
-Ubicamos la dirección ipv4, ya que trabajaremos principalmente con esta para nuestras configuraciones
+Optamos por usar la versión iPv4, ya que es la que utilizaremos principalmente en nuestro trabajo. 
 
 ```
 sudo nano /etc/sysconfig/named
@@ -570,39 +553,46 @@ Reiniciamos el DFS
 sudo systemctl restart named
 ```
 
-```
-Configuración de los clientes de la red
-```
-Configuramos la red de manera estática o manual para los servidores actuales por la dirección ip del servidor DNS, permitiendo que CentOS 9 actúa también como cliente de su propio servicio.
+Configuración de clientes de la red
+
+Configuramos la red de manera estática o manual para los servidores actuales por la dirección IP del servidor DNS, permitiendo que CentOS 9 actúe también como cliente de su propio servicio.
 
 ```
 sudo nano /etc/NetworkManager/conf.d/10-dns.conf
 ```
-Y añadimos lo siguiente y guarda os los cambios.
+Y añadimos lo siguiente y guardamos los cambios.
 
 ```
 [main]
 dns=none
 ```
+Recargamos la configuración y para verificar si tenemos algún error.
 
-Mediante el siguiente podemos  incluir una nueva dirección ip para el servidor de CentOS, para un mejor rendimiento, un ejemplo podría ser utilizar  la red local que es 127.0.0.1 , como también dejar la misma, ya que eal cambiarle puede traer ciertos inconvenientes.
+```
+sudo systemctl reload NetworkManager
+```
+Ahora sí podemos editar el archivo /etc/resolv.conf, ya que NetworkManager los respetará.
 
-![Captura de pantalla 2025-01-29 011207](https://github.com/user-attachments/assets/a7004217-a117-4491-86bf-274c25294b6e)
+```
+sudo nano /etc/resolv.conf
+```
+Podemos establecer una nueva dirección IP para el servidor de CentOS con el fin de optimizar su rendimiento. Por ejemplo, podríamos utilizar la dirección de red local 127.0.0.1. También podemos optar por mantener la dirección que viene de manera automática, para prevenir posibles problemas de configuración. En este caso, mo le vamos a modificar y lo dejamos tal cual esta.
 
 Con el comando nslookup podemos visualizar la resolución de nombres de cualquier dispositivo de red.
 
-![Captura de pantalla 2025-01-29 011300](https://github.com/user-attachments/assets/f0efd53c-c661-460a-9402-2a5556eb02bc)
-
+```
+nslookup kernel.org
+```
 
 CentOS 9 como servidor de nombres del dominio de la red local
-Creamos un archivo de base de datos en formato texto (named.dominio.lan) en la ruta /var/named para asociarla aun dominio.
+
+Creamos un archivo de base de datos en formato texto (named.dominio.lan) en la ruta /var/named para asociarlo a un dominio.
 
 ```
 sudo nano /var/named/named.dominio.lan
 ```
-Ponemos también su estructura y los datos que corresponden
-
-![image](https://github.com/user-attachments/assets/fe29687d-cdcb-4005-99a4-12ce1badd0d1)
+## Configuración
+Ponemos también su estructura y los datos que corresponden.
 
 ```
 $TTL    1D
@@ -626,7 +616,8 @@ centos9.dominio.lan.  IN      A       192.168.100.18
 Con el comando named-checkzone comprobamos la sintaxis del archivo, en el cual indicamos el dominio y el nombre del archivo.
 
 ```
-sudo named-checkzone dominio.lan /var/named/named.dominio.lan
+sudo named-checkzone dominio.
+lan /var/named/named.dominio.lan
 zone dominio.lan/IN: loaded serial 1
 OK
 ```
@@ -639,16 +630,14 @@ sudo nano /etc/named.conf
 Ingresamos al final del archivo y ubicamos el dominio.
 
 ```
-zone "dominio.lan" IN {
+zone "geniussolutios.net" IN {
         type master;
-        file "named.dominio.lan";
+        file "geniussolutions.net";
 };
 
 ```
 
-![image](https://github.com/user-attachments/assets/0cda1272-2058-4910-88f4-58f4ca5a5b39)
-
-Guardamos los cambios y ingresamos en named-checkconf:
+Guardamos los cambios e ingresamos en named-checkconf:
 ```
 sudo named-checkconf
 ```
@@ -656,27 +645,28 @@ Reiniciamos
 ```
 sudo systemctl reload named
 ```
- Hacemos ping al dominio 
+Hacemos ping al dominio para probar la resolución de nombres.
+
 ```
 ping geniussolutions.net
 ```
-![Captura de pantalla 2025-01-29 014825](https://github.com/user-attachments/assets/9da296f6-0363-4664-98b3-40638c156938)
-
 Resolución inversa de nombres en CentOS 9
 
 ```
 nslookup 192.168.100.18
 ```
 ** server can't find 18.100.168.192.in-addr.arpa: NXDOMAIN
-Guardados los cambios comprobamos la sintaxis del nuevo archivo:
 
-~$ sudo named-checkzone .18100.168.192 /var/named/named.18..100.168.192
+Guardados los cambios, comprobamos la sintaxis del nuevo archivo:
+
+```
+~$ sudo named-checkzone .18.100.168.192 /var/named/named.18.100.168.192
 zone 1.168.192/IN: loaded serial 1
 OK
-
-![Captura de pantalla 2025-01-29 020622](https://github.com/user-attachments/assets/c8c6d567-567e-4db5-8311-dab50df5af1b)
+```
 
 Ya podemos añadir esta zona de resolución inversa editando de nuevo el archivo named.conf:
+
 ```
 ~$ sudo nano /etc/named.conf
 ```
@@ -689,7 +679,6 @@ zone "1.168.192.in-addr.arpa" {
 };
 
 ```
-![Captura de pantalla 2025-01-29 021459](https://github.com/user-attachments/assets/b43edc61-b0d5-4379-bfc9-356346518e6b)
 
 Guardamos los cambios y comprobamos la configuración:
 
@@ -708,19 +697,19 @@ Descargamos el paquete de ftp con el siguiente comando:
 ```
 sudo dnf install vsftp
 ```
-Arrancamos el sistema para que se inicie
+Arrancamos el sistema para que se inicie.
 ```
 sudo systemctl enable vsftpd
 ```
-Inicamos el sevicio 
+Iniciamos el servicio. 
 ```
 sudo systemctl start vsftpd
 ```
-configuramos y editamos el archivo segun nustras nesecidades
+Configuramos y editamos el archivo según nuestras necesidades
 ```
 sudo nano /etc/vsftpd/vsftpd.conf
 ```
-Una vez finalizado reicnicamos el sitema
+Una vez finalizado reiniciamos el sistema
 ```
 sudo systemctl restart vsftpd
 ```
@@ -731,24 +720,22 @@ sudo firewall-cmd --zone=public --add-service=ftp --permanent
 ```
 sudo firewall-cmd --reload
 ```
-Inatalsmos el repositario de EPEL
+Instalamos el repositorio de EPEL
 ```
 sudo yum install epel-release
 ```
-Inatsalmos un cliente FTP a trves de FiliZilla para conectarnos a FTP
+Enastamos un cliente FTP a través de FileZilla para conectarnos a FTP
 ```
 sudo yum install filezilla
 ``` 
-![Captura de pantalla 2025-01-18 183718](https://github.com/user-attachments/assets/79718932-5e94-488e-afb0-3125bd85167a)
 
 Iniciamos la aplicación FileZilla
 ```
-filelzilla
+FileZilla
+
 ```
 
-![Captura de pantalla 2025-01-18 183749](https://github.com/user-attachments/assets/12b306f5-7540-408d-a813-79f8763b50a2)
-
-Abrimos la aplicación la de filezilla y accedemos con nuestro datos: direccion ip usuario y contraseña para enviar mensajes.
+Abrimos la aplicación la de filezilla y accedemos con nuestros datos: dirección IP usuario y contraseña para enviar mensajes.
 
 ![image](https://github.com/user-attachments/assets/c3edec31-413d-4db8-b110-2f38f29479d4)
 
@@ -756,7 +743,7 @@ Creamos un archivo para la verificación de compartir archivos.
 
 ![image](https://github.com/user-attachments/assets/687ebd0a-7e8c-4c36-9a21-8ad90c82ebf9)
 
-Como se observa lo creamos en Documentos por ende en FileZilla ubicamos la misma y lo enviaremos a nuestro cliente en Windows.
+Como se observa, lo creamos en Documentos; por ende, en FileZilla ubicamos la misma y lo enviaremos a nuestro cliente en Windows.
 
 ![image](https://github.com/user-attachments/assets/a950ab4e-14a5-4858-a841-d03fe240c8bc)
 
@@ -770,8 +757,8 @@ Y se puede realizar desde el cliente hasta nuestro servidor, intentaremos hacerl
 
 # Conclusión
 
-A través de la instalación de estos servidores, hemos tenido la oportunidad de familiarizarnos con herramientas fundamentales que pueden ser implementadas en un futuro, especialmente en la tecnología ya que está en constante evolución. Esta Este aprendizaje se convierte en una herramienta valiosa que podemos aprovecharlo para potenciar la comunicación y generar estrategias.
-Además la experiencia aprendida nos puede abrir mas puertas en el ámbito laboral, por el hecho tener habilidades conocimientos  nos hace competitivos para las empresas.
+A través de la instalación de estos servidores, hemos tenido la oportunidad de familiarizarnos con herramientas fundamentales que pueden ser implementadas en un futuro, especialmente en la tecnología, ya que está en constante evolución. Este aprendizaje se convierte en una herramienta valiosa que podemos aprovechar para potenciar la comunicación y generar estrategias.
+Además la experiencia aprendida nos puede abrir más puertas en el ámbito laboral, por el hecho de tener habilidades y conocimientos que nos hacen competitivos para las empresas.
 
 # Recomendaciones 
 * Disponer de un tamaño de memoria de 32 GB y de 64 GB para instalar estos servidores y que permitan un mejor rendimiento.

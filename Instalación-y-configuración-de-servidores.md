@@ -11,6 +11,8 @@
 * Jorge Toapanta
 * Danny Sigcho
 
+## Ciclo
+
 # Resumen
 Esta documentación ofrece una guía detallada sobre la instalación y configuración de servidores en nuestro máquinas virtuales de CentOS y Ubuntu.
 Para mejorar la conectividad entre la empresa GeniusSolutions y sus clientes, hemos implementado servidores fundamentales que garantizan un mejor rendimiento en áreas como la comunicación por telefonía, la administración de contenidos multimedia, la gestión de nombres de dominio, y además servidores de correo para la trasferencia de datos y entrega de paquetes.
